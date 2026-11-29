@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="東京都江東区の小学生向け、堀サッカースクール。堀コーチと一緒にプレーを振り返り、自分で判断する力を育てます。">
+  <meta name="theme-color" content="#f8f8ef">
+  <title>堀サッカースクール｜東京都江東区の小学生向けサッカースクール</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-config.js" defer></script>
+  <script src="assets/qrcodegen.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="40" height="40">堀サッカースクール</a>
+      <nav aria-label="サイト内メニュー">
+        <a href="#coach">指導方針</a>
+        <a href="#review">練習の振り返り</a>
+        <a class="nav-trial" href="#trial">体験会 <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> 東京都江東区 / 小学生向け</p>
+          <h1><span>自分で考える</span><span>サッカーを、</span><span class="hero-emphasis">江東区で。</span></h1>
+          <p class="intro">どこを見て、なぜそのプレーを選んだのか。堀コーチと一緒に振り返りながら、自分で判断する力を育てます。</p>
+          <a class="button primary" href="#trial">体験会の案内を見る <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="hero-figure">
+          <img src="assets/pitch.svg" width="560" height="416" alt="2対1の場面。ボールを持つ選手から、中央の相手を避けて右側の味方へパスを出す例。">
+          <figcaption><strong>2対1の練習</strong><span>味方と相手の位置を見て、次のプレーを選ぶ。</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="coach" class="section">
+      <div class="wrap">
+        <p class="section-label">堀コーチの指導方針</p>
+        <h2>一人ひとりのプレーを見て、<br class="desktop-break">次の一歩を一緒に考える。</h2>
+        <div id="coach-profile" class="profile" hidden>
+          <img id="coach-photo" alt="堀コーチ" width="160" height="160" hidden>
+          <p id="coach-bio" hidden></p>
+        </div>
+        <div class="coach-grid">
+          <div class="coaching-copy">
+            <p>初めてできたプレーがあれば、前回から何が変わったのかを具体的に伝えます。すでにできる子には、その子に合った次の課題を渡します。</p>
+            <p>自主練を何回やったと申告したかにかかわらず、練習中の一人ひとりのプレーを見て声をかけます。</p>
+          </div>
+          <aside class="example" aria-label="練習での声かけの例">
+            <p class="example-label">2対1でパスを選んだとき</p>
+            <p class="example-quote">「今、相手はどこにいた？」</p>
+            <p>堀コーチがそう聞いてから、同じ場面をもう一度試してもらいます。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="review" class="section review">
+      <div class="wrap">
+        <p class="section-label">映像とAIを使った振り返り</p>
+        <h2>練習を見返して、次に試す。</h2>
+        <div class="review-grid">
+          <article>
+            <span class="review-icon" aria-hidden="true">▷</span>
+            <h3>練習後は、堀コーチと</h3>
+            <p>自分のプレーを映像で見返して、ボールを受ける前にどこを見ていたか、次は何を試したいかを堀コーチと話します。</p>
+          </article>
+          <article>
+            <span class="review-icon" aria-hidden="true">↻</span>
+            <h3>家では、お手本を探す</h3>
+            <p>気になったプレーの堀コーチのお手本を家で探します。親子でポイントを確かめて、次の練習で試します。</p>
+          </article>
+        </div>
+        <p class="feature-note">映像を使った振り返りは開校に向けて計画中です。AIによる映像分析、自然な言葉での動画検索、音声での相談は構想段階です。</p>
+        <button class="button primary" id="open-demo" type="button" hidden>復習を試してみる <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="trial" class="section trial">
+      <div class="wrap">
+        <p class="section-label">小学生向け</p>
+        <h2>体験会のご案内</h2>
+        <div class="trial-card">
+          <div>
+            <p class="status" id="trial-status">準備中</p>
+            <p id="trial-message">体験会は準備中です。日時と会場が決まり次第、このページでご案内します</p>
+            <p id="opening-note">2027年1〜2月の開校を目指して準備を進めています。</p>
+            <dl class="trial-details">
+              <div><dt>開催日時</dt><dd id="trial-date">調整中</dd></div>
+              <div><dt>会場</dt><dd id="trial-venue">江東区内で調整中</dd></div>
+              <div><dt>対象学年</dt><dd id="trial-grades">詳細調整中</dd></div>
+              <div><dt>参加費</dt><dd id="trial-fee">調整中</dd></div>
+            </dl>
+            <a class="button primary" id="apply" hidden>体験会に申し込む <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="qr-panel" id="qr-panel" hidden>
+            <a id="qr-link"><img id="qr-image" width="180" height="180" alt="体験会の申込フォームを開くQRコード"></a>
+            <a class="download" id="qr-download" download="hori-soccer-trial-qr.png">QRコードをPNGで保存 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="40" height="40">堀サッカースクール</a>
+      <a class="footer-link" id="instagram" hidden>Instagram <span aria-hidden="true">↗</span></a>
+      <a class="footer-link" href="#top">ページ上部へ <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog id="practice-demo" aria-labelledby="demo-title">
+    <div class="demo-header">
+      <h2 id="demo-title">練習メニュー検索デモ</h2>
+      <form method="dialog"><button class="close" aria-label="デモを閉じる">×</button></form>
+    </div>
+    <p>練習のポイントを読んで、できたものに印を付けよう。印はこのブラウザに保存されます。</p>
+    <label for="practice-search">キーワードで探す</label>
+    <input id="practice-search" type="search" placeholder="例：パス、ボール" autocomplete="off" autofocus>
+    <p id="search-status" role="status"></p>
+    <p id="storage-status" role="status" hidden>このブラウザの設定では印を保存できません。</p>
+    <ul id="practice-results"></ul>
+  </dialog>
+</body>
+</html>
