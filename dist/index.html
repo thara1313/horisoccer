@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#f8f8ef">
   <title>堀サッカースクール｜東京都江東区の小学生向けサッカースクール</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/training-hero.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script src="site-config.js" defer></script>
   <script src="assets/qrcodegen.js" defer></script>
@@ -26,6 +27,7 @@
 
   <main>
     <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true"><div class="hero-photo"></div></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> 東京都江東区 / 小学生向け</p>
@@ -33,10 +35,6 @@
           <p class="intro">どこを見て、なぜそのプレーを選んだのか。堀コーチと一緒に振り返りながら、自分で判断する力を育てます。</p>
           <a class="button primary" href="#trial">体験会の案内を見る <span aria-hidden="true">↓</span></a>
         </div>
-        <figure class="hero-figure">
-          <img src="assets/pitch.svg" width="560" height="416" alt="2対1の場面。ボールを持つ選手から、中央の相手を避けて右側の味方へパスを出す例。">
-          <figcaption><strong>2対1の練習</strong><span>味方と相手の位置を見て、次のプレーを選ぶ。</span></figcaption>
-        </figure>
       </div>
     </section>
 
@@ -54,9 +52,12 @@
             <p>自主練を何回やったと申告したかにかかわらず、練習中の一人ひとりのプレーを見て声をかけます。</p>
           </div>
           <aside class="example" aria-label="練習での声かけの例">
-            <p class="example-label">2対1でパスを選んだとき</p>
-            <p class="example-quote">「今、相手はどこにいた？」</p>
-            <p>堀コーチがそう聞いてから、同じ場面をもう一度試してもらいます。</p>
+            <img src="assets/pitch.svg" width="560" height="416" loading="lazy" alt="2対1で、相手の外側を通して味方へパスを出す例。">
+            <div class="example-copy">
+              <p class="example-label">2対1でパスを選んだとき</p>
+              <p class="example-quote">「今、相手はどこにいた？」</p>
+              <p>堀コーチがそう聞いてから、同じ場面をもう一度試してもらいます。</p>
+            </div>
           </aside>
         </div>
       </div>
@@ -64,8 +65,16 @@
 
     <section id="review" class="section review">
       <div class="wrap">
-        <p class="section-label">映像とAIを使った振り返り</p>
-        <h2>練習を見返して、次に試す。</h2>
+        <div class="review-heading">
+          <div>
+            <p class="section-label">映像とAIを使った振り返り</p>
+            <h2>練習を見返して、次に試す。</h2>
+          </div>
+          <div class="ball-stage" aria-hidden="true">
+            <span class="ball-shadow"></span>
+            <span class="motion-ball"><span></span></span>
+          </div>
+        </div>
         <div class="review-grid">
           <article>
             <span class="review-icon" aria-hidden="true">▷</span>

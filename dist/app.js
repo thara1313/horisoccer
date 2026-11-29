@@ -183,3 +183,31 @@ demoButton.addEventListener("click", () => {
   dialog.showModal();
 });
 demoButton.hidden = false;
+
+const ball = document.querySelector(".motion-ball");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let animationFrame = 0;
+
+function positionBall() {
+  animationFrame = 0;
+  if (reduceMotion.matches) {
+    ball.removeAttribute("style");
+    return;
+  }
+  const { top } = ball.parentElement.getBoundingClientRect();
+  const progress = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight + 110)));
+  const travel = 46 * progress;
+  const lift = -19 * Math.sin(progress * Math.PI);
+  ball.style.setProperty("--ball-travel", travel + "px");
+  ball.style.setProperty("--ball-lift", lift + "px");
+  ball.style.setProperty("--ball-roll", (progress * 108 - 32) + "deg");
+}
+
+function scheduleBall() {
+  if (!animationFrame) animationFrame = requestAnimationFrame(positionBall);
+}
+
+window.addEventListener("scroll", scheduleBall, { passive: true });
+window.addEventListener("resize", scheduleBall);
+reduceMotion.addEventListener("change", scheduleBall);
+scheduleBall();
