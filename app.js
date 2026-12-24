@@ -108,6 +108,12 @@ showTrial(config.trial || {});
 
 const practiceMenus = [
   {
+    id: "scissors",
+    title: "シザース",
+    keywords: "ドリブル フェイント またぐ 小指 動画",
+    point: "ボールを内から外へ大きくまたぎ、反対の足の小指の付け根でななめ前へ押し出そう。",
+  },
+  {
     id: "ball-touch",
     title: "ボールタッチ",
     keywords: "ドリブル 足裏 両足",
@@ -181,6 +187,13 @@ function renderMenus() {
     });
     label.append(checkbox, "できた");
     item.append(title, point, label);
+    if (menu.id === "scissors") {
+      const link = document.createElement("a");
+      link.href = "#scissors";
+      link.textContent = "お手本動画を見る（22秒）";
+      link.addEventListener("click", () => dialog.close());
+      item.append(link);
+    }
     return item;
   });
   results.replaceChildren(...items);
