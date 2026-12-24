@@ -47,7 +47,17 @@ function showTrial(trial) {
   const url = respondentUrl(trial.formUrl);
   for (const field of fields) {
     const value = clean(trial[field]);
-    if (value) byId("trial-" + field).textContent = value;
+    if (value && field === "date") {
+      const defaultDate = "2027年1月25日（月）・27日（水）・29日（金）";
+      if (value !== defaultDate) {
+        const cards = byId("trial-date-cards");
+        const date = document.createElement("div");
+        date.className = "date";
+        date.style.gridColumn = "1 / -1";
+        date.textContent = value;
+        cards.replaceChildren(date);
+      }
+    } else if (value && byId("trial-" + field)) byId("trial-" + field).textContent = value;
   }
   if (trial.status !== "open" || !url || !fields.every((field) => clean(trial[field]))) return;
 
@@ -183,31 +193,3 @@ demoButton.addEventListener("click", () => {
   dialog.showModal();
 });
 demoButton.hidden = false;
-
-const ball = document.querySelector(".motion-ball");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let animationFrame = 0;
-
-function positionBall() {
-  animationFrame = 0;
-  if (reduceMotion.matches) {
-    ball.removeAttribute("style");
-    return;
-  }
-  const { top } = ball.parentElement.getBoundingClientRect();
-  const progress = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight + 110)));
-  const travel = 46 * progress;
-  const lift = -19 * Math.sin(progress * Math.PI);
-  ball.style.setProperty("--ball-travel", travel + "px");
-  ball.style.setProperty("--ball-lift", lift + "px");
-  ball.style.setProperty("--ball-roll", (progress * 108 - 32) + "deg");
-}
-
-function scheduleBall() {
-  if (!animationFrame) animationFrame = requestAnimationFrame(positionBall);
-}
-
-window.addEventListener("scroll", scheduleBall, { passive: true });
-window.addEventListener("resize", scheduleBall);
-reduceMotion.addEventListener("change", scheduleBall);
-scheduleBall();
